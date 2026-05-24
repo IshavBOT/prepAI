@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  html.light body {
+    @apply bg-gray-50 text-gray-900;
+  }
+
+  html.light .bg-background {
+    @apply bg-gray-50;
+  }
+
+  html.light .bg-card {
+    @apply bg-white;
+  }
+
+  html.light .text-muted {
+    @apply text-gray-500;
+  }
+
+  html.light .text-foreground {
+    @apply text-gray-900;
+  }
+
+  html.light .border-border {
+    @apply border-gray-200;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-card/80 backdrop-blur-md border border-border;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-white to-muted bg-clip-text text-transparent;
+  }
+
+  .accent-gradient {
+    @apply bg-gradient-to-r from-accent to-purple-400;
+  }
+}
